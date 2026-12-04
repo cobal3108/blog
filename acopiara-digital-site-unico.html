@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Acopiara Digital — Segurança para a comunidade</title>
+<meta name="description" content="Guia de segurança digital para moradores, famílias e comerciantes de Acopiara, no Ceará.">
+<style>:root{--bg:#0e0e0e;--ink:#f2f2ee;--lime:#d6f56b;--muted:#9a9a94;--line:#26262a;--panel:#161616}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{margin:0 0 .5em;line-height:1.02;letter-spacing:-.045em;font-weight:700}
+h1{font-size:clamp(2.4rem,6vw,4.4rem)}h2{font-size:clamp(2.2rem,5.5vw,4rem)}h3{font-size:1.2rem;letter-spacing:-.02em;line-height:1.25}
+h1 i,h2 i,.brand i{color:var(--lime);font-style:normal}.brand i{margin-left:-10px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--lime);color:#000;padding:8px;z-index:20}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mono{font:11px/1.4 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+.sq{display:inline-block;width:7px;height:7px;background:var(--lime);margin-right:10px}
+
+.top{position:sticky;top:0;z-index:10;background:rgba(14,14,14,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:-.03em;font-size:1.15rem}
+.logo{width:34px;height:34px;background:var(--lime);display:grid;place-items:center;border-radius:6px}.logo svg{width:22px;height:22px}
+nav{display:flex;gap:6px}nav a{padding:8px 12px;text-decoration:none;color:var(--muted)}nav a:hover{color:var(--ink)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--ink);padding:8px 14px;font:inherit;cursor:pointer}
+
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding-top:64px;padding-bottom:40px}
+.lead{color:var(--muted);font-size:1.1rem;max-width:48ch}
+.start{list-style:none;padding:0;margin:8px 0 24px;max-width:590px}
+.start a{display:flex;gap:18px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600}
+.start li:first-child a{border-top:1px solid var(--line)}
+.start a:hover{color:var(--lime)}.start b{margin-left:auto;font-weight:400}
+.tip{border-left:2px solid var(--lime);padding-left:14px;max-width:52ch}
+.link{background:none;border:0;color:var(--lime);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+.fig{margin:0 auto;width:100%;max-width:520px}.fig canvas{display:block;width:100%;aspect-ratio:1/1;background:#111;border:1px solid var(--line);touch-action:pan-y}
+.fig figcaption{display:flex;justify-content:space-between;margin-top:10px}
+
+.section{padding-top:72px;padding-bottom:24px}
+.lab{margin:0 0 14px}
+input[type=search],#nome,textarea{width:100%;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:12px 14px;border-radius:0}
+input::placeholder{color:#6d6d68}
+#busca{margin-bottom:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.chip{background:none;border:1px solid var(--line);color:var(--muted);padding:12px 18px;font:inherit;cursor:pointer}
+.chip:hover{color:var(--ink)}.chip[aria-pressed=true]{background:var(--lime);color:#0e0e0e;border-color:var(--lime);font-weight:600}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+.art{border:1px solid var(--line);background:var(--panel)}
+.art-img{position:relative;aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden;background:
+  linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/22px 22px,var(--c)}
+.art-img .lab{position:absolute;left:16px;top:14px;margin:0;color:var(--t)}
+.tile{width:92px;height:92px;display:grid;place-items:center;transform:rotate(-8deg);background:rgba(0,0,0,.35);border:1px solid var(--t);border-radius:18px;color:var(--t);box-shadow:6px 6px 0 rgba(0,0,0,.25)}
+.tile svg{width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.r{--c:linear-gradient(135deg,#4a1710,#7d2619);--t:#ff9d84}
+.p{--c:linear-gradient(135deg,#1f1650,#3b2a85);--t:#c4b5ff}
+.g{--c:linear-gradient(135deg,#0f3322,#1d5a3c);--t:#8ff0b8}
+.b{--c:linear-gradient(135deg,#0f2a4a,#1b4f8f);--t:#9cc9ff}
+.art-head{width:100%;display:flex;justify-content:space-between;gap:14px;align-items:flex-start;text-align:left;background:none;border:0;padding:18px;font:inherit;color:var(--ink);cursor:pointer}
+.art-head:hover h3{color:var(--lime)}.art-head h3{margin-bottom:6px}
+.chev{flex:none;width:18px;height:18px;margin-top:4px;transition:transform .2s}
+.art-head[aria-expanded=true] .chev{transform:rotate(180deg)}
+.art-body{padding:0 18px 20px}.art-body ul{padding-left:18px;margin:0 0 12px}.art-body li{margin-bottom:6px}
+.src{color:var(--muted);font-size:.88rem}
+
+.btn{display:inline-block;padding:13px 22px;font:600 1rem Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--ink);background:none;color:var(--ink)}
+.btn.primary,.btn.lime{background:var(--lime);border-color:var(--lime);color:#0e0e0e}
+.btn:hover{filter:brightness(1.1)}.btn.ghost:hover{background:#1c1c1c}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.quiz{max-width:640px;border:1px solid var(--line);background:var(--panel);padding:26px}
+.quiz blockquote{margin:12px 0;padding:16px;border-left:2px solid var(--lime);background:#1b1b1b;min-height:84px}
+.feedback{min-height:1.6em}.feedback.ok{color:var(--lime)}.feedback.no{color:#ff9d84}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}.refs{margin:0;padding:0;list-style:none}
+.refs li{padding:14px 0;border-bottom:1px solid var(--line)}.refs a{text-decoration:none;font-weight:600}.refs a:hover{color:var(--lime)}
+.cta{text-align:center;padding:96px 24px;margin-top:56px;border-top:1px solid var(--line)}
+.cta h2{font-size:clamp(2rem,5vw,3.4rem);margin-top:14px}.cta .btn{margin-top:14px}
+.form{max-width:560px;display:grid;gap:8px;margin-top:20px}.form label{font-weight:600}
+.form .check{display:flex;gap:10px;font-weight:400;margin:6px 0;color:var(--muted)}.form .check input{margin-top:5px;accent-color:var(--lime)}
+
+.foot{border-top:1px solid var(--line);padding:40px 0 28px;margin-top:40px}
+.frow{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.frow nav a{color:var(--ink)}
+.fl{display:flex;justify-content:space-between;margin-top:32px;padding-top:18px;border-top:1px solid var(--line);flex-wrap:wrap;gap:8px}
+
+@media (max-width:860px){
+  .hero,.two{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.menu-btn{display:block}
+  nav{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg);padding:10px 24px;border-bottom:1px solid var(--line)}nav.open{display:flex}
+  .frow nav{display:flex;position:static;padding:0;border:0;flex-direction:row}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#artigos">Ir para os artigos</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#inicio" aria-label="Acopiara Digital, início"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#0e0e0e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>Acopiara Digital<i>.</i></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Principal"><a href="#artigos">Artigos</a><a href="#teste">Teste</a><a href="#sobre">Sobre o projeto</a><a href="#contato">Contato</a></nav>
+  </div>
+</header>
+<main id="inicio">
+  <section class="wrap hero">
+    <div>
+      <h1>Segurança digital para quem vive em Acopiara<i>.</i></h1>
+      <p class="lead">Guia simples para moradores, famílias e comerciantes se protegerem de golpes, cuidarem das contas e dos próprios dados.</p>
+      <p class="mono">Comece por aqui</p>
+      <ul class="start">
+        <li><a href="#artigos"><span class="mono">01</span>Explore os artigos<b>↓</b></a></li>
+        <li><a href="#teste"><span class="mono">02</span>Teste um recado suspeito<b>↗</b></a></li>
+        <li><a href="#sobre"><span class="mono">03</span>Conheça o projeto e as fontes<b>↗</b></a></li>
+      </ul>
+      <p class="tip" aria-live="polite"><span class="mono">Dica rápida</span><br><span id="tipText"></span> <button class="link" id="tipBtn" type="button">Outra dica</button></p>
+    </div>
+    <figure class="fig">
+      <canvas id="topo" role="img" aria-label="Globo de pontos e linhas girando, representando a rede digital"></canvas>
+      <figcaption class="mono"><span>Fig. 01</span><span>Segurança digital</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap section" id="artigos">
+    <p class="mono lab"><i class="sq"></i>01 / Biblioteca digital</p>
+    <h2>Últimos artigos<i>.</i></h2>
+    <label class="sr" for="busca">Buscar artigos</label>
+    <input id="busca" type="search" placeholder="Buscar por tema, como senha ou Pix">
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por categoria"></div>
+    <div id="lista" class="grid"></div>
+    <p id="vazio" class="muted" hidden>Nenhum artigo encontrado. Tente outra palavra ou escolha “Todos”.</p>
+  </section>
+
+  <section class="wrap section" id="teste">
+    <p class="mono lab"><i class="sq"></i>02 / Teste rápido</p>
+    <h2>Esse recado é golpe<i>?</i></h2>
+    <div class="quiz">
+      <p class="mono" id="quizCount"></p>
+      <blockquote id="quizMsg"></blockquote>
+      <div class="actions" id="quizBtns"><button class="btn primary" data-a="golpe" type="button">É golpe</button><button class="btn ghost" data-a="seguro" type="button">Parece seguro</button></div>
+      <p id="quizFeedback" class="feedback" aria-live="polite"></p>
+      <button class="btn ghost" id="quizNext" type="button" hidden>Próximo recado</button>
+    </div>
+  </section>
+
+  <section class="wrap section" id="sobre">
+    <p class="mono lab"><i class="sq"></i>03 / Projeto</p>
+    <h2>Sobre o projeto<i>.</i></h2>
+    <div class="two">
+      <p class="muted">O Acopiara Digital reúne orientações práticas de segurança da informação e cidadania digital, escritas em linguagem simples para a nossa comunidade.</p>
+      <ul class="refs"><li><a href="https://cartilha.cert.br" target="_blank" rel="noopener">Cartilha de Segurança para Internet, CERT.br ↗</a></li><li><a href="https://www.gov.br/anpd" target="_blank" rel="noopener">Autoridade Nacional de Proteção de Dados, ANPD ↗</a></li></ul>
+    </div>
+  </section>
+
+  <section class="cta">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#d6f56b" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.01" stroke-linecap="round"/></svg>
+    <h2>Ficou com alguma dúvida?</h2>
+    <p class="muted">Encontre respostas e saiba onde pedir ajuda.</p>
+    <a class="btn lime" href="#contato">Consultar canais de ajuda ↗</a>
+  </section>
+
+  <section class="wrap section" id="contato">
+    <p class="mono lab"><i class="sq"></i>04 / Contato</p>
+    <form id="form" class="form" novalidate>
+      <label for="nome">Nome</label><input id="nome" required autocomplete="name">
+      <label for="msg">Mensagem</label><textarea id="msg" rows="4" required></textarea>
+      <label class="check"><input type="checkbox" id="ok" required> Concordo em usar estes dados apenas para responder a esta mensagem, conforme a LGPD.</label>
+      <button class="btn lime" type="submit">Enviar mensagem</button>
+      <p id="formMsg" class="feedback" role="status"></p>
+    </form>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="frow"><div><a class="brand" href="#inicio"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#0e0e0e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>Acopiara Digital<i>.</i></a><p class="muted">Segurança digital para a comunidade de Acopiara.</p></div>
+  <nav aria-label="Rodapé"><a href="#sobre">Sobre o projeto</a><a href="#contato">Contato</a></nav></div>
+  <p class="mono fl"><span>Acopiara, CE · Brasil</span><span>Projeto escolar</span></p>
+</div></footer>
+<script>const CERT = "Cartilha de Segurança para Internet, CERT.br (cartilha.cert.br)";
+const ANPD = "Autoridade Nacional de Proteção de Dados, ANPD (gov.br/anpd)";
+
+const artigos = [
+  { k: "r", i: `<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>`, t: "Phishing e links falsos", c: "Golpes", src: CERT,
+    s: "Como reconhecer mensagens que tentam levar você a um site falso.",
+    d: ["Desconfie de urgência, ameaças e prêmios inesperados.", "Confira o endereço do site antes de digitar qualquer dado.", "Prefira abrir o app ou digitar o endereço do banco, em vez de clicar em links recebidos.", "Em caso de dúvida, fale com a empresa por um canal oficial."] },
+  { k: "g", i: `<path d="M21 12a8 8 0 0 1-11.7 7L4 20l1.2-4.6A8 8 0 1 1 21 12Z"/>`, t: "Clonagem de WhatsApp", c: "Golpes", src: CERT,
+    s: "O que fazer para evitar que criminosos usem seu número.",
+    d: ["Nunca passe o código de verificação de 6 dígitos para ninguém.", "Ative a confirmação em duas etapas nas configurações do WhatsApp.", "Se pedirem dinheiro por mensagem, ligue para a pessoa antes de pagar.", "Se a conta foi clonada, avise seus contatos e recupere o número pelo próprio aplicativo."] },
+  { k: "p", i: `<path d="M12 4v16M5 8l14 8M19 8 5 16"/>`, t: "Senhas seguras", c: "Contas", src: CERT,
+    s: "Senhas longas e diferentes protegem melhor que senhas complicadas.",
+    d: ["Use frases longas, fáceis de lembrar e difíceis de adivinhar.", "Não repita a mesma senha em contas diferentes.", "Um gerenciador de senhas ajuda a manter todas únicas.", "Troque a senha assim que suspeitar de vazamento."] },
+  { k: "p", i: `<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3"/>`, t: "Autenticação em dois fatores", c: "Contas", src: CERT,
+    s: "Uma segunda barreira que protege a conta mesmo se a senha vazar.",
+    d: ["Ative em e-mail, redes sociais e bancos.", "Prefira aplicativo autenticador a código por SMS, quando disponível.", "Guarde os códigos de recuperação em local seguro.", "Nunca informe o código recebido a quem ligar ou escrever para você."] },
+  { k: "g", i: `<path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>`, t: "Privacidade e LGPD", c: "Privacidade", src: ANPD,
+    s: "Seus dados pessoais têm proteção legal e você tem direitos.",
+    d: ["A LGPD garante direitos como saber como seus dados são usados e pedir correção.", "Compartilhe apenas o necessário em cadastros e formulários.", "Leia para que o dado será usado antes de dar consentimento.", "Dúvidas e reclamações podem ser levadas à ANPD."] },
+  { k: "b", i: `<path d="M4 9 5.5 4h13L20 9M4 9v11h16V9M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9M10 20v-5h4v5"/>`, t: "Segurança para pequenos comerciantes", c: "Comércio", src: CERT + "; " + ANPD,
+    s: "Cuidados simples para proteger vendas, clientes e o negócio.",
+    d: ["Confirme pagamentos no aplicativo do banco, e não apenas por comprovante enviado.", "Mantenha celular, computador e sistemas atualizados.", "Faça cópias de segurança dos dados importantes.", "Separe contas pessoais das do negócio e colete só os dados dos clientes que forem necessários."] }
+];
+
+const dicas = [
+  "Banco não pede senha nem código por mensagem ou ligação.",
+  "Desconfie de pressa: golpes usam urgência para você não pensar.",
+  "Ative a confirmação em duas etapas no WhatsApp.",
+  "Uma senha diferente para cada conta reduz o estrago de um vazamento.",
+  "Antes de clicar, confira o endereço completo do link."
+];
+
+const recados = [
+  { m: "Sua conta será bloqueada hoje. Confirme seus dados em bit.ly/banco-seguro-1", a: "golpe", e: "Tem urgência, ameaça e link encurtado. Bancos não pedem dados desse jeito." },
+  { m: "Compra de R$ 49,90 aprovada no seu cartão. Se não reconhece, ligue para o número que está no verso do cartão.", a: "seguro", e: "Não pede dados nem traz link, e orienta usar um canal que você já conhece. Ainda assim, confira o app do banco." },
+  { m: "Oi! Mandei meu código do WhatsApp para o seu número sem querer. Pode me passar?", a: "golpe", e: "É um truque comum de clonagem. O código de verificação nunca deve ser compartilhado." }
+];
+
+const $ = (s) => document.querySelector(s);
+const chev = '<svg class="chev" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 8 5 5 5-5" stroke="#f2f2ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/* Artigos: busca, filtro, expandir e compartilhar */
+let cat = "Todos";
+const cats = ["Todos", ...new Set(artigos.map((a) => a.c))];
+$("#chips").innerHTML = cats.map((c) => `<button type="button" class="chip" aria-pressed="${c === cat}">${c}</button>`).join("");
+$("#chips").addEventListener("click", (e) => {
+  const b = e.target.closest(".chip");
+  if (!b) return;
+  cat = b.textContent;
+  document.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  render();
+});
+$("#busca").addEventListener("input", render);
+
+function render() {
+  const q = $("#busca").value.trim().toLowerCase();
+  const itens = artigos.filter((a) => (cat === "Todos" || a.c === cat) && (a.t + a.s + a.d.join(" ")).toLowerCase().includes(q));
+  $("#lista").innerHTML = itens.map((a) => {
+    const i = artigos.indexOf(a);
+    return `<article class="art ${a.k}">
+      <div class="art-img"><span class="mono lab">0${i + 1} / ${a.c}</span><span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true">${a.i}</svg></span></div>
+      <button class="art-head" type="button" aria-expanded="false" aria-controls="b${i}">
+        <span><h3>${a.t}</h3><span class="muted">${a.s}</span></span>${chev}
+      </button>
+      <div class="art-body" id="b${i}" hidden>
+        <ul>${a.d.map((x) => `<li>${x}</li>`).join("")}</ul>
+        <p class="src">Referência: ${a.src}</p>
+        <button class="btn ghost" type="button" data-share="${i}">Compartilhar</button>
+      </div></article>`;
+  }).join("");
+  $("#vazio").hidden = itens.length > 0;
+}
+
+$("#lista").addEventListener("click", async (e) => {
+  const h = e.target.closest(".art-head");
+  if (h) {
+    const open = h.getAttribute("aria-expanded") === "true";
+    h.setAttribute("aria-expanded", !open);
+    document.getElementById(h.getAttribute("aria-controls")).hidden = open;
+    return;
+  }
+  const s = e.target.closest("[data-share]");
+  if (s) {
+    const a = artigos[s.dataset.share];
+    const data = { title: a.t, text: a.s, url: location.href };
+    try {
+      if (navigator.share) await navigator.share(data);
+      else { await navigator.clipboard.writeText(`${a.t} — ${location.href}`); s.textContent = "Link copiado"; }
+    } catch (_) { /* compartilhamento cancelado */ }
+  }
+});
+render();
+
+/* Dicas rápidas */
+let di = 0;
+const mostrarDica = () => { $("#tipText").textContent = dicas[di]; di = (di + 1) % dicas.length; };
+$("#tipBtn").addEventListener("click", mostrarDica);
+mostrarDica();
+
+/* Teste do recado */
+let ri = 0, respondido = false;
+function recado() {
+  const r = recados[ri];
+  $("#quizCount").textContent = `Recado ${ri + 1} de ${recados.length}`;
+  $("#quizMsg").textContent = r.m;
+  $("#quizFeedback").textContent = "";
+  $("#quizFeedback").className = "feedback";
+  $("#quizNext").hidden = true;
+  respondido = false;
+}
+$("#quizBtns").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b || respondido) return;
+  respondido = true;
+  const r = recados[ri], certo = b.dataset.a === r.a;
+  const f = $("#quizFeedback");
+  f.textContent = (certo ? "Resposta certa. " : "Resposta errada. ") + r.e;
+  f.className = "feedback " + (certo ? "ok" : "no");
+  $("#quizNext").textContent = ri === recados.length - 1 ? "Recomeçar" : "Próximo recado";
+  $("#quizNext").hidden = false;
+});
+$("#quizNext").addEventListener("click", () => { ri = (ri + 1) % recados.length; recado(); });
+recado();
+
+/* Menu no celular */
+const mb = document.querySelector(".menu-btn"), nav = $("#nav");
+mb.addEventListener("click", () => { const o = nav.classList.toggle("open"); mb.setAttribute("aria-expanded", o); });
+nav.addEventListener("click", () => { nav.classList.remove("open"); mb.setAttribute("aria-expanded", "false"); });
+
+/* Formulário: exige consentimento, não envia dados a lugar nenhum */
+$("#form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = $("#formMsg");
+  if (!$("#nome").value.trim() || !$("#msg").value.trim()) { f.textContent = "Preencha nome e mensagem."; f.className = "feedback no"; return; }
+  if (!$("#ok").checked) { f.textContent = "Marque o consentimento para continuar."; f.className = "feedback no"; return; }
+  f.textContent = "Mensagem registrada nesta demonstração. Conecte o formulário a um serviço de e-mail para receber de verdade.";
+  f.className = "feedback ok";
+  e.target.reset();
+});
+
+/* Globo de rede 3D: malha triangulada de nós com brilho */
+(function () {
+  const cv = document.getElementById("topo");
+  if (!cv) return;
+  const ctx = cv.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const C = "29,233,182", N = 58, pts = [], edges = [], seen = new Set();
+  let seed = 11;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < N; i++) {
+    const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), a = i * 2.399963 + (rnd() - .5) * .8, j = .97 + rnd() * .06;
+    pts.push({ x: Math.cos(a) * r * j, y: y * j, z: Math.sin(a) * r * j, s: rnd() < .33 ? 4.5 + rnd() * 3 : 1.5 + rnd() * 2.2 });
+  }
+  // triangulação da casca: faces do fecho convexo dos pontos
+  for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) for (let k = j + 1; k < N; k++) {
+    const a = pts[i], b = pts[j], c = pts[k];
+    const ux = b.x - a.x, uy = b.y - a.y, uz = b.z - a.z, vx = c.x - a.x, vy = c.y - a.y, vz = c.z - a.z;
+    const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, d = nx * a.x + ny * a.y + nz * a.z;
+    let pos = 0, neg = 0;
+    for (let m = 0; m < N && !(pos && neg); m++) {
+      if (m === i || m === j || m === k) continue;
+      const q = nx * pts[m].x + ny * pts[m].y + nz * pts[m].z - d;
+      if (q > 1e-9) pos++; else if (q < -1e-9) neg++;
+    }
+    if (pos && neg) continue;
+    [[i, j], [j, k], [i, k]].forEach(([p, q]) => { const key = p + "-" + q; if (!seen.has(key)) { seen.add(key); edges.push([p, q]); } });
+  }
+  for (let i = 0; i < 38; i++) {
+    const u = rnd() * 2 - 1, a = rnd() * 6.283, r = Math.sqrt(1 - u * u), j = .8 + rnd() * .35;
+    pts.push({ x: Math.cos(a) * r * j, y: u * j, z: Math.sin(a) * r * j, s: .8 + rnd() * 1.4, dim: true });
+  }
+  let W, H, ay = 0, ax = .35, mx = .5, my = .5, tx = .5, ty = .5, run = true, raf;
+  const size = () => {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * d; cv.height = H * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+  };
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    const R = Math.min(W, H) * .45, u = R / 220, cx = W / 2, cy = H / 2;
+    const sa = Math.sin(ay), ca = Math.cos(ay), sx = Math.sin(ax), cxr = Math.cos(ax);
+    pts.forEach((p) => {
+      const x1 = p.x * ca + p.z * sa, z1 = -p.x * sa + p.z * ca;
+      const y1 = p.y * cxr - z1 * sx, z2 = p.y * sx + z1 * cxr, f = 2.6 / (2.6 - z2 * .5);
+      p.X = cx + x1 * R * f; p.Y = cy + y1 * R * f; p.d = Math.max(0, Math.min(1, (z2 + 1) / 2)); p.f = f;
+    });
+    ctx.lineWidth = .8;
+    edges.forEach(([i, k]) => {
+      const a = pts[i], b = pts[k], d = (a.d + b.d) / 2;
+      ctx.strokeStyle = `rgba(${C},${.05 + .5 * Math.pow(d, 1.6)})`;
+      ctx.beginPath(); ctx.moveTo(a.X, a.Y); ctx.lineTo(b.X, b.Y); ctx.stroke();
+    });
+    pts.slice().sort((a, b) => a.d - b.d).forEach((p) => {
+      const r = p.s * u * p.f * (.55 + .55 * p.d), al = (p.dim ? .1 : .2) + (p.dim ? .3 : .8) * p.d;
+      if (r > 3.2 && !p.dim) {
+        const g = ctx.createRadialGradient(p.X, p.Y, 0, p.X, p.Y, r * 2.6);
+        g.addColorStop(0, `rgba(${C},${al * .45})`); g.addColorStop(1, `rgba(${C},0)`);
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.X, p.Y, r * 2.6, 0, 6.283); ctx.fill();
+      }
+      ctx.fillStyle = `rgba(${C},${al})`; ctx.beginPath(); ctx.arc(p.X, p.Y, r, 0, 6.283); ctx.fill();
+    });
+  }
+  function loop() {
+    mx += (tx - mx) * .05; my += (ty - my) * .05;
+    ay += .003 + (mx - .5) * .02; ax = .35 + (my - .5) * .6;
+    draw();
+    if (run && !still) raf = requestAnimationFrame(loop);
+  }
+  const go = () => { cancelAnimationFrame(raf); if (run && !still) loop(); };
+  cv.addEventListener("pointermove", (e) => { const r = cv.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width; ty = (e.clientY - r.top) / r.height; });
+  cv.addEventListener("pointerleave", () => { tx = .5; ty = .5; });
+  new ResizeObserver(() => { size(); draw(); }).observe(cv);
+  new IntersectionObserver(([e]) => { run = e.isIntersecting && !document.hidden; go(); }).observe(cv);
+  document.addEventListener("visibilitychange", () => { run = !document.hidden; go(); });
+  size(); draw();
+})();
+</script>
+</body>
+</html>
